@@ -1,0 +1,6 @@
+<div class="task rounded mb-3">
+    <h5>{{task.title}}</h5>
+    <h6 class="mt-2 mb-3">{{task.date | date : "fullDate"}}</h6>
+    <p>{{task.summary}}</p>
+    <button class="btn btn-success d-block ms-auto" (click)="doneTask()">Complete</button>
+</div>

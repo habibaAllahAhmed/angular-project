@@ -1,0 +1,23 @@
+<div class="container w-75 mx-auto">
+  <app-header></app-header>
+
+  <div class="row">
+    <div class="col-3">
+      <div class="item">
+        @for(user of users; track user.id){
+        <app-user [currentUser]="user" (click)="selectUser(user)" [isUserSelected]="
+          selectedUser?.id===user.id"></app-user>
+        }
+      </div>
+    </div>
+    <div class=" col-9">
+      <div class="item">
+        @if(selectedUser){
+        <app-tasks [currentSelectedUser]="selectedUser"></app-tasks>
+        }@else{
+        <p>select a user to see their tasks!</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

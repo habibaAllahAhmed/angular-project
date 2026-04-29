@@ -1,0 +1,32 @@
+<div class="popup" (click)="fireClosePopupEvent()">
+    <div class=" box rounded" (click)="$event.stopPropagation()">
+        <h4 class="text-center">Add Task</h4>
+        <form #myForm="ngForm" (submit)="addTask(myForm)">
+            <div class="form-group mb-3">
+                <label for="title">Title:</label>
+                <input type="text" class="form-control" name="title" #title="ngModel" ngModel required>
+                @if((myForm.submitted ||title.touched) && title.invalid){
+                <p class="alert alert-danger mt-2">This Field is required.</p>
+                }
+            </div>
+            <div class="form-group mb-3">
+                <label for="summary">summary:</label>
+                <textarea class="form-control" name="summary" #summary="ngModel" ngModel required></textarea>
+                @if((myForm.submitted ||summary.touched) && summary.invalid){
+                <p class="alert alert-danger mt-2">This Field is required.</p>
+                }
+            </div>
+            <div class="form-group mb-3">
+                <label for="Date">Date:</label>
+                <input type="date" class="form-control" #date="ngModel" name="date" ngModel required>
+                @if((myForm.submitted ||date.touched) && date.invalid){
+                <p class="alert alert-danger mt-2">This Field is required.</p>
+                }
+            </div>
+            <div class="buttons d-flex justify-content-end">
+                <div class="button btn btn-light me-2" (click)="fireClosePopupEvent()">Cancel</div>
+                <button type="submit" class="button btn btn-info text-light">Create</button>
+            </div>
+        </form>
+    </div>
+</div>
